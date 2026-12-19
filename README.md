@@ -163,7 +163,7 @@ docker run -d \
   -p 8888:8888 \
   -v $(pwd)/data:/app/data \
   --restart unless-stopped \
-  jing-sync
+  tbf1211/jing-sync:last
 ```
 
 访问地址：`http://127.0.0.1:8888/`
