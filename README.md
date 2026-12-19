@@ -168,6 +168,24 @@ docker run -d \
 
 访问地址：`http://127.0.0.1:8888/`
 
+### 使用 Docker Compose 部署（推荐）
+
+项目根目录已提供 [docker-compose.yml](docker-compose.yml)：
+
+```bash
+# 本地构建并后台启动（支持通过 DOCKER_IMAGE / DOCKER_PORT / TZ 环境变量覆盖）
+docker compose up -d --build
+
+# 若直接拉取已发布的 Docker Hub 镜像，可指定 DOCKER_IMAGE 启动
+DOCKER_IMAGE=<你的用户名>/jing-sync:1.3.1 docker compose up -d
+
+# 查看运行日志（首次启动可从中获取自动生成的管理员密码）
+docker compose logs -f jing-sync
+
+# 停止并移除容器（data/ 目录中的数据会保留）
+docker compose down
+```
+
 ### 自动发布到 Docker Hub (GitHub Actions)
 
 仓库已配置 `.github/workflows/docker-publish.yml`：当推送版本 Tag（如 `v1.3.1`）时，会自动运行前后端单元测试并构建推送 `linux/amd64`、`linux/arm64` 多架构镜像至 Docker Hub（`<DOCKERHUB_USERNAME>/jing-sync`）。

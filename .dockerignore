@@ -25,4 +25,5 @@ build/
 package-lock.json
 .git/
 .github/
+docker-compose*.yml
 *.md

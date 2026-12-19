@@ -168,6 +168,24 @@ docker run -d \
 
 Web interface will be accessible at: `http://127.0.0.1:8888/`
 
+### Deploy with Docker Compose (Recommended)
+
+A ready-to-use [docker-compose.yml](docker-compose.yml) is provided at the repository root:
+
+```bash
+# Build locally and start in background (override via DOCKER_IMAGE / DOCKER_PORT / TZ env vars)
+docker compose up -d --build
+
+# Or pull and run a published Docker Hub image
+DOCKER_IMAGE=<your-username>/jing-sync:1.3.1 docker compose up -d
+
+# View container logs (contains the auto-generated initial admin password)
+docker compose logs -f jing-sync
+
+# Stop and remove containers (data in ./data is preserved)
+docker compose down
+```
+
 ### Automated Docker Hub Publishing (GitHub Actions)
 
 `.github/workflows/docker-publish.yml` automatically runs backend and frontend unit tests and builds/pushes multi-arch (`linux/amd64`, `linux/arm64`) images to Docker Hub (`<DOCKERHUB_USERNAME>/jing-sync`) whenever a version Git tag (e.g. `v1.3.1`) is pushed.

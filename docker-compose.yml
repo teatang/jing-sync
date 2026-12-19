@@ -1,0 +1,11 @@
+services:
+  jing-sync:
+    image: tbf1211/jing-sync:latest
+    container_name: jing-sync
+    restart: unless-stopped
+    ports:
+      - 8888:8888
+    volumes:
+      # 持久化数据库 (jing-sync.db)、JWT 密钥 (secret.key)、配置文件与运行日志
+      - ./data:/app/data
+networks: {}
