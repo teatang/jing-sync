@@ -17,9 +17,12 @@ vendor/
 .idea/
 .vscode/
 data/
+bin/
+public/web/
 build/
-dist/
-node_modules/
+**/dist/
+**/node_modules/
 package-lock.json
 .git/
+.github/
 *.md

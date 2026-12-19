@@ -61,6 +61,13 @@
           </el-menu-item>
         </el-menu>
       </el-scrollbar>
+
+      <div
+        v-show="!isCollapse"
+        class="px-4 py-2.5 border-t border-slate-100 dark:border-slate-800/80 text-[11px] font-mono text-slate-400 dark:text-slate-500 text-center"
+      >
+        v{{ appVersion }}
+      </div>
     </el-aside>
 
     <!-- 移动端侧边抽屉导航 -->
@@ -219,6 +226,7 @@ const route = useRoute();
 const router = useRouter();
 const mainStore = useMainStore();
 const localeStore = useLocaleStore();
+const appVersion = __APP_VERSION__;
 
 const isCollapse = ref<boolean>(false);
 const mobileDrawerVisible = ref<boolean>(false);

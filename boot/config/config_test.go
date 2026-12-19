@@ -10,6 +10,7 @@ import (
 )
 
 func TestSetDefaultConfig(t *testing.T) {
+	assert.Equal(t, "1.3.1", AppVersion)
 	SetDefaultConfig(EnvTypeDev)
 	require.NotNil(t, Cfg)
 	assert.Equal(t, "jing-sync", Cfg.SiteName)

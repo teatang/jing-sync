@@ -1,5 +1,7 @@
 # Jing-Sync
 
+> 当前版本：**v1.3.1**
+
 [English](README_en.md) | [简体中文](README.md)
 
 Jing-Sync 是一个功能强大、现代化的全栈文件同步与管理 Web 应用程序。它支持通过 OpenList / AList 等存储引擎进行跨目录、跨网盘的高效文件同步、定时调度、镜像对齐以及详细的同步日志审计。
@@ -146,12 +148,12 @@ make test-all
 
 ## 🐳 Docker 容器化部署
 
-本项目提供了优化的多阶段构建 `Dockerfile`：
+本项目提供了优化的多阶段构建 `Dockerfile`（支持 `linux/amd64` 与 `linux/arm64` 多架构）：
 
 ```bash
-# 1. 使用 Makefile 构建镜像
+# 1. 使用 Makefile 构建镜像（自动注入 VERSION 版本号）
 make docker-build
-# 或原生命令: docker build -t jing-sync .
+# 或原生命令: docker build -t jing-sync:1.3.1 -t jing-sync:latest .
 
 # 2. 运行 Docker 容器（挂载宿主机目录实现数据与配置持久化）
 make docker-run
@@ -165,6 +167,21 @@ docker run -d \
 ```
 
 访问地址：`http://127.0.0.1:8888/`
+
+### 自动发布到 Docker Hub (GitHub Actions)
+
+仓库已配置 `.github/workflows/docker-publish.yml`：当推送版本 Tag（如 `v1.3.1`）时，会自动运行前后端单元测试并构建推送 `linux/amd64`、`linux/arm64` 多架构镜像至 Docker Hub（`<DOCKERHUB_USERNAME>/jing-sync`）。
+
+使用前请在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中配置以下 Secrets：
+- `DOCKERHUB_USERNAME`：Docker Hub 用户名
+- `DOCKERHUB_TOKEN`：Docker Hub Access Token
+
+发布新版本示例：
+
+```bash
+git tag v1.3.1
+git push origin v1.3.1
+```
 
 ---
 

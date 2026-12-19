@@ -19,6 +19,7 @@ describe("LoginView.vue", () => {
     });
 
     expect(wrapper.text()).toContain("系统登录");
+    expect(wrapper.text()).toContain("v1.3.1");
     const inputs = wrapper.findAll("input");
     expect(inputs.length).toBeGreaterThanOrEqual(2);
     expect(wrapper.find("button.login-btn").exists()).toBe(true);

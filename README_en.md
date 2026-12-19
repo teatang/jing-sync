@@ -1,5 +1,7 @@
 # Jing-Sync
 
+> Current Version: **v1.3.1**
+
 [English](README_en.md) | [简体中文](README.md)
 
 Jing-Sync is a modern, high-performance, full-stack file synchronization and management web application. It connects with cloud storage engines such as OpenList and AList, providing efficient cross-directory and cross-drive file synchronization, cron job scheduling, mirror alignment, file filtering, and detailed audit logging.
@@ -146,12 +148,12 @@ Runtime configurations and data files reside in `data/`:
 
 ## 🐳 Docker Deployment
 
-A multi-stage `Dockerfile` is provided for containerized deployment:
+A multi-stage `Dockerfile` is provided for containerized deployment (supporting `linux/amd64` and `linux/arm64`):
 
 ```bash
-# 1. Build Docker image using Makefile
+# 1. Build Docker image using Makefile (automatically injects VERSION)
 make docker-build
-# Or via docker CLI: docker build -t jing-sync .
+# Or via docker CLI: docker build -t jing-sync:1.3.1 -t jing-sync:latest .
 
 # 2. Run the container with persistent volume mounting
 make docker-run
@@ -165,6 +167,21 @@ docker run -d \
 ```
 
 Web interface will be accessible at: `http://127.0.0.1:8888/`
+
+### Automated Docker Hub Publishing (GitHub Actions)
+
+`.github/workflows/docker-publish.yml` automatically runs backend and frontend unit tests and builds/pushes multi-arch (`linux/amd64`, `linux/arm64`) images to Docker Hub (`<DOCKERHUB_USERNAME>/jing-sync`) whenever a version Git tag (e.g. `v1.3.1`) is pushed.
+
+Configure these repository secrets under **Settings → Secrets and variables → Actions**:
+- `DOCKERHUB_USERNAME`: Your Docker Hub username
+- `DOCKERHUB_TOKEN`: Your Docker Hub Access Token
+
+Example release flow:
+
+```bash
+git tag v1.3.1
+git push origin v1.3.1
+```
 
 ---
 

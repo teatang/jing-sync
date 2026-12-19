@@ -32,6 +32,7 @@ func main() {
 	}
 
 	port := config.Cfg.Port
+	logger.GetLogger().Infof("jing-sync version: %s", config.AppVersion)
 	logger.GetLogger().Infof("^_^ Running at http://127.0.0.1:%d/", port)
 	r.Run(fmt.Sprintf(":%d", port))
 }

@@ -145,7 +145,7 @@
 
       <!-- 底部版权与版本提示 -->
       <div class="text-center mt-6 text-xs text-slate-400 dark:text-slate-500 font-mono tracking-wider transition-colors">
-        {{ t('login.copyright') }}
+        {{ t('login.copyright') }} · v{{ appVersion }}
       </div>
     </div>
   </div>
@@ -171,6 +171,7 @@ import {
 const { t, locale } = useI18n()
 const userStore = useUserStore()
 const localeStore = useLocaleStore()
+const appVersion = __APP_VERSION__
 
 const loginForm = ref({
   username: '',

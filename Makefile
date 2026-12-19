@@ -19,11 +19,17 @@
 
 # 项目名称（用于输出二进制文件名、Docker 镜像名等）
 PROJECT_NAME       := jing-sync
+# 项目版本号（优先读取根目录 VERSION，支持命令行覆盖 APP_VERSION=x.y.z）
+ifeq ($(OS),Windows_NT)
+    APP_VERSION    ?= 1.3.1
+else
+    APP_VERSION    ?= $(shell cat VERSION 2>/dev/null || echo 1.3.1)
+endif
 
 # Go 编译器可执行程序与构建参数
 GO                 ?= go
-# -ldflags="-s -w" 用于去除符号表与调试信息（DWARF），显著缩减编译后的二进制体积
-GO_BUILD_FLAGS     ?= -ldflags="-s -w"
+# -ldflags="-s -w" 用于去除符号表与调试信息（DWARF），显著缩减编译后的二进制体积，同时注入版本号
+GO_BUILD_FLAGS     ?= -ldflags="-s -w -X jing-sync/boot/config.AppVersion=$(APP_VERSION)"
 # Go 入口文件路径定义
 GO_MAIN_DIR        := ./cmd
 GO_MAIN_FILE       := main.go
@@ -246,8 +252,8 @@ test-all: test test-frontend
 
 # 构建 Docker 镜像
 docker-build:
-	@echo ">> 开始构建 Docker 镜像: $(DOCKER_IMAGE_NAME)..."
-	docker build -t $(DOCKER_IMAGE_NAME) .
+	@echo ">> 开始构建 Docker 镜像: $(DOCKER_IMAGE_NAME):$(APP_VERSION)..."
+	docker build --build-arg APP_VERSION=$(APP_VERSION) -t $(DOCKER_IMAGE_NAME):$(APP_VERSION) -t $(DOCKER_IMAGE_NAME):latest .
 	@echo ">> Docker 镜像构建完成。"
 
 # 运行 Docker 容器实例

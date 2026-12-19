@@ -34,5 +34,6 @@ describe("Layout.vue", () => {
     expect(text).toContain("定时");
     expect(text).toContain("引擎");
     expect(text).toContain("日志");
+    expect(text).toContain("v1.3.1");
   });
 });
