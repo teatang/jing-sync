@@ -173,11 +173,11 @@ docker run -d \
 项目根目录已提供 [docker-compose.yml](docker-compose.yml)：
 
 ```bash
-# 本地构建并后台启动（支持通过 DOCKER_IMAGE / DOCKER_PORT / TZ 环境变量覆盖）
-docker compose up -d --build
+# 直接使用默认镜像 (tbf1211/jing-sync:last) 后台启动
+docker compose up -d
 
-# 若直接拉取已发布的 Docker Hub 镜像，可指定 DOCKER_IMAGE 启动
-DOCKER_IMAGE=<你的用户名>/jing-sync:1.3.1 docker compose up -d
+# 如需指定特定版本镜像，可通过 DOCKER_IMAGE 环境变量覆盖
+DOCKER_IMAGE=tbf1211/jing-sync:1.3.1 docker compose up -d
 
 # 查看运行日志（首次启动可从中获取自动生成的管理员密码）
 docker compose logs -f jing-sync

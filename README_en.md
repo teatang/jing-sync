@@ -173,11 +173,11 @@ Web interface will be accessible at: `http://127.0.0.1:8888/`
 A ready-to-use [docker-compose.yml](docker-compose.yml) is provided at the repository root:
 
 ```bash
-# Build locally and start in background (override via DOCKER_IMAGE / DOCKER_PORT / TZ env vars)
-docker compose up -d --build
+# Start in background using the default image (tbf1211/jing-sync:last)
+docker compose up -d
 
-# Or pull and run a published Docker Hub image
-DOCKER_IMAGE=<your-username>/jing-sync:1.3.1 docker compose up -d
+# Override the image tag via DOCKER_IMAGE if needed
+DOCKER_IMAGE=tbf1211/jing-sync:1.3.1 docker compose up -d
 
 # View container logs (contains the auto-generated initial admin password)
 docker compose logs -f jing-sync

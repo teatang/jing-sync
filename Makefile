@@ -45,7 +45,7 @@ FRONTEND_BUILD_DIR := $(FRONTEND_DIR)/dist
 FRONTEND_OUTPUT_TO := ./public/web
 
 # Docker 镜像与容器配置
-DOCKER_IMAGE_NAME  ?= $(PROJECT_NAME)
+DOCKER_IMAGE_NAME  ?= tbf1211/$(PROJECT_NAME)
 DOCKER_PORT        ?= 8888
 
 # ==============================================================================
